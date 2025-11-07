@@ -1,0 +1,59 @@
+.getSale {
+  text-align: center;
+  margin: 80px 40px;
+  background-color: #2451c6;
+  border-radius: 16px;
+}
+
+.getSale h2 {
+  color: #fff;
+  padding: 32px;
+}
+
+.SaleForm {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.SaleForm img {
+  height: auto;
+}
+
+.SaleForm form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.SaleForm form input {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  color: #ffffff;
+  padding: 16px 32px;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  min-width: 180px;
+  font-weight: 500;
+  font-size: 1.25rem;
+  text-align: left;
+  font-family: "Montserrat", sans-serif;
+}
+
+.SaleForm form button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 16px 32px;
+  border-radius: 8px;
+  border: none;
+  background: #ffffff;
+  color: #282828;
+  font-weight: 600;
+  font-size: 1.25rem;
+  font-family: "Montserrat", sans-serif;
+}
