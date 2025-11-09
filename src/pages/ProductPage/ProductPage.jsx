@@ -1,56 +1,159 @@
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProductById } from "../../features/products/productsSlice";
-import { addToCart } from "../../features/cart/cartSlice";
-import { useParams } from "react-router-dom";
-import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import styles from "./ProductPage.module.css";
+import { Link, useParams } from "react-router-dom";
+import { fetchProductById } from "../../store/productsSlice";
+import { addToCart } from "../../store/cartSlice";
+import styles from "./Product.module.css";
 
-export default function ProductPage() {
+export const Product = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
-  const { current, status, error } = useSelector((s) => s.products);
+  const { product, currentCategory, status, error } = useSelector(
+    (state) => state.products
+  );
+
+  const [quantity, setQuantity] = useState(1);
+  const [isAdded, setIsAdded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     dispatch(fetchProductById(id));
   }, [dispatch, id]);
 
-  if (status === "loading" || !current)
-    return <p className={styles.loading}>Loading product...</p>;
+  if (status === "loading") return <p>Loading product...</p>;
   if (status === "failed")
-    return <p className={styles.error}>Error: {error}</p>;
+    return <p style={{ color: "red" }}>Error: {error}</p>;
+  if (!product) return <p>Product not found</p>;
 
-  const p = current;
-  const price = p.discont_price ?? p.price;
+  const handleDecrease = () => {
+    if (quantity > 1) {
+      setQuantity(quantity - 1);
+    }
+  };
+
+  const handleIncrease = () => {
+    setQuantity(quantity + 1);
+  };
+
+  const handleAddToCart = () => {
+    dispatch(addToCart({ ...product, quantity }));
+    setQuantity(1);
+    setIsAdded(true);
+    setTimeout(() => setIsAdded(false), 5000);
+  };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.container}>
-        <div className={styles.left}>
+    <section className="container">
+      <div className={styles.wrapper}>
+        <Link to="/" className={styles.link}>
+          Main page
+        </Link>
+        <span className={styles.divider}></span>
+        <Link to="/categories" className={styles.link}>
+          Categories
+        </Link>
+        {currentCategory && (
+          <>
+            <span className={styles.divider}></span>
+            <span className={styles.active}>
+              {currentCategory.category.title}
+            </span>
+          </>
+        )}
+      </div>
+
+      <div className={styles.productCard}>
+        <div className={styles.productImages}>
           <img
-            src={`http://localhost:3333${p.image}`}
-            alt={p.title}
-            className={styles.image}
+            src={`http://localhost:3333${product.image}`}
+            alt={product.title}
+          />
+          <img
+            src={`http://localhost:3333${product.image}`}
+            alt={product.title}
+          />
+          <img
+            src={`http://localhost:3333${product.image}`}
+            alt={product.title}
           />
         </div>
+        <div className={styles.productImage}>
+          <img
+            src={`http://localhost:3333${product.image}`}
+            alt={product.title}
+          />
+        </div>
+        <div className={styles.productDetails}>
+          <h2 className={styles.productTitle}>{product.title}</h2>
 
-        <div className={styles.right}>
-          <h1 className={styles.title}>{p.title}</h1>
-          <p className={styles.desc}>{p.description}</p>
+          <div className={styles.price_wrapper}>
+            {product.discont_price !== null ? (
+              <>
+                <p className={styles.discont_price}>${product.discont_price}</p>
 
-          <div className={styles.priceRow}>
-            <div className={styles.price}>${price}</div>
-            {p.discont_price && <div className={styles.old}>${p.price}</div>}
+                <p className={styles.price_up}>
+                  -
+                  {(
+                    ((product.price - product.discont_price) / product.price) *
+                    100
+                  ).toFixed(0)}
+                  %
+                </p>
+                <p className={styles.price}>${product.price}</p>
+              </>
+            ) : (
+              <p className={styles.discont_price}>{product.price} €</p>
+            )}
+          </div>
+          <div className={styles.quantityCart}>
+            <div className={styles.quantityControl}>
+              <button
+                className={styles.quantityBtn}
+                onClick={handleDecrease}
+                disabled={quantity <= 1}
+              >
+                -
+              </button>
+              <div className={styles.quantity}>{quantity}</div>
+              <button className={styles.quantityBtn} onClick={handleIncrease}>
+                +
+              </button>
+            </div>
+
+            <button
+              className={`${styles.addToCart} ${
+                isAdded ? styles.added : styles.addToCart
+              }`}
+              onClick={handleAddToCart}
+            >
+              {isAdded ? "Added" : "Add to cart"}
+            </button>
           </div>
 
-          <button
-            className={styles.addBtn}
-            onClick={() => dispatch(addToCart({ ...p, price }))}
-          >
-            Add to cart
-          </button>
+          <div className={styles.descriptionWrapper}>
+            <h3>Description</h3>
+            <p
+              className={`${styles.productDescription} ${
+                isExpanded ? styles.expanded : ""
+              }`}
+            >
+              {product.description}
+            </p>
+
+            {product.description.length > 100 && (
+              <Link
+                className={styles.readMore}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsExpanded((prev) => !prev);
+                }}
+              >
+                {isExpanded ? "Hide" : "Read more"}
+              </Link>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
-}
+};

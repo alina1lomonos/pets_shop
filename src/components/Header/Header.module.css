@@ -5,31 +5,35 @@
   margin: 29px 40px;
 }
 
-.logo {
-  width: 70px;
-  height: 70px;
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  max-width: 518px;
+  width: 100%;
+  font-size: 1.25em;
+  font-weight: 500;
 }
 
-.basket {
+.navigation a {
+  text-decoration: none;
+}
+
+.relative {
+  position: relative;
+}
+.full_backet {
+  position: absolute;
   width: 48px;
   height: 48px;
-}
+  top: 0;
+  left: 0;
+  background-color: blue;
+  color: white;
+  font-size: 0.75em;
 
-.nav {
   display: flex;
-  gap: 32px;
-}
-
-.link {
-  font-weight: 500;
-  font-size: 1.25rem;
-  color: #282828;
-  text-decoration: none;
-}
-
-.activeLink {
-  font-weight: 500;
-  font-size: 1.25rem;
-  color: #0d50ff;
-  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
 }

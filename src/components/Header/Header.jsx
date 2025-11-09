@@ -1,34 +1,47 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import styles from "./Header.module.css";
+import { Link, NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
 import logo from "../../assets/logo.svg";
 import basket from "../../assets/basket.svg";
+import styles from "./Header.module.css";
 
 export const Header = () => {
+  const cartCount = useSelector((state) =>
+    state.cart.items.reduce((sum, i) => sum + i.quantity, 0)
+  );
   const navData = [
     { name: "Main Page", path: "/" },
     { name: "Categories", path: "/categories" },
     { name: "All Products", path: "/products/all" },
-    { name: "All sales", path: "/discounts" },
+    { name: "All Sales", path: "/sale" },
   ];
-
   return (
-    <header className={styles.header}>
-      <img className={styles.logo} src={logo} alt="logo" />
-      <nav className={styles.nav}>
-        {navData.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              isActive ? styles.activeLink : styles.link
-            }
-          >
-            {item.name}
-          </NavLink>
-        ))}
-      </nav>
-      <img className={styles.basket} src={basket} alt="basket" />
+    <header className="container">
+      <div className={styles.header}>
+        <NavLink to="/">
+          <img src={logo} alt="logo" />
+        </NavLink>
+
+        <nav className={styles.navigation}>
+          {navData.map((el) => (
+            <NavLink
+              key={el.path}
+              style={({ isActive }) => ({
+                color: isActive ? "#0D50FF" : "#000",
+              })}
+              to={el.path}
+            >
+              {el.name}
+            </NavLink>
+          ))}
+        </nav>
+
+        <Link to="/cart" className={styles.relative}>
+          <img src={basket} alt="backet" />
+          {cartCount > 0 && (
+            <span className={styles.full_backet}>{cartCount}</span>
+          )}
+        </Link>
+      </div>
     </header>
   );
 };

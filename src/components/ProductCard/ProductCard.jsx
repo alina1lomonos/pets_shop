@@ -1,71 +1,57 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { getProduct } from "../../redux/slices/product/thunks";
+import styles from "./ProductCard.module.css";
+import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../redux/slices/cartSlice";
 
-function ProductCard({ productId }) {
+export const ProductCard = ({ product }) => {
   const dispatch = useDispatch();
-  const { product, status, error } = useSelector((state) => state.product);
 
-  useEffect(() => {
-    if (productId) {
-      dispatch(getProduct(productId));
-    }
-  }, [dispatch, productId]);
-
-  if (status === "loading") return <div>Загрузка...</div>;
-  if (status === "error") return <div>Ошибка: {error}</div>;
-  if (!product) return <div>Товар не найден.</div>;
-
-  // Проверяем, есть ли скидка
-  const hasDiscount =
-    product.discont_price !== null && product.discont_price < product.price;
+  const handleAddToCart = (e) => {
+    e.preventDefault();
+    dispatch(
+      addToCart({
+        ...product,
+        quantity: 1,
+      })
+    );
+  };
 
   return (
-    <div
-      style={{
-        border: "1px solid #ccc",
-        borderRadius: "10px",
-        padding: "16px",
-        maxWidth: "300px",
-      }}
-    >
-      <img
-        src={`http://localhost:3333${product.image}`}
-        alt={product.title}
-        style={{ width: "100%", borderRadius: "10px" }}
-      />
+    <Link key={product.id} to={`/products/${product.id}`}>
+      <div className={styles.card}>
+        <img
+          src={`http://localhost:3333${product.image}`}
+          alt={product.title}
+          className={styles.image}
+        />
+        <div className={styles.card_content}>
+          <h3>{product.title}</h3>
 
-      <h2 style={{ fontSize: "18px", marginBottom: "8px" }}>{product.title}</h2>
-      <p style={{ fontSize: "14px", color: "#666" }}>{product.description}</p>
+          <div className={styles.price_wrapper}>
+            {product.discont_price !== null ? (
+              <>
+                <p className={styles.discont_price}>${product.discont_price}</p>
 
-      {hasDiscount ? (
-        <div>
-          <p style={{ textDecoration: "line-through", color: "#999" }}>
-            {product.price} ₴
-          </p>
-          <p
-            style={{
-              color: "red",
-              fontWeight: "bold",
-              fontSize: "18px",
-            }}
-          >
-            {product.discont_price} ₴
-          </p>
+                <p className={styles.price_up}>
+                  -
+                  {(
+                    ((product.price - product.discont_price) / product.price) *
+                    100
+                  ).toFixed(0)}
+                  %
+                </p>
+                <p className={styles.price}>${product.price}</p>
+              </>
+            ) : (
+              <p className={styles.discont_price}>${product.price}</p>
+            )}
+          </div>
         </div>
-      ) : (
-        <p
-          style={{
-            color: "#222",
-            fontWeight: "bold",
-            fontSize: "18px",
-          }}
-        >
-          {product.price} ₴
-        </p>
-      )}
-    </div>
-  );
-}
 
-export default ProductCard;
+        <button className={styles.addToCart} onClick={handleAddToCart}>
+          Add to Cart
+        </button>
+      </div>
+    </Link>
+  );
+};

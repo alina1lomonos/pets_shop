@@ -1,0 +1,228 @@
+.productCard {
+  display: flex;
+  gap: 32px;
+  background: #fff;
+  border-radius: 12px;
+  height: 574px;
+  overflow: hidden;
+  align-items: center;
+}
+
+.productImage {
+  max-width: 780px;
+  width: 100%;
+  flex: 1;
+}
+.productImage img {
+  max-width: 548px;
+  width: 100%;
+  max-height: 572px;
+  height: auto;
+  object-fit: contain;
+}
+
+.productImages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+.productImages img {
+  max-width: 200px;
+  max-height: 180px;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.productDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 1;
+}
+
+.productTtitle {
+  font-size: 2.5em;
+  font-weight: 700;
+}
+
+.descriptionWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+}
+.descriptionWrapper h3 {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: 600;
+}
+.productDescription {
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  transition: all 0.3s ease;
+  font-size: 1em;
+  font-weight: 400;
+}
+
+/* При клике появляется прокрутка */
+.expanded {
+  max-height: 180px; /* высота блока при раскрытии */
+  overflow-y: auto; /* включаем вертикальный скролл */
+  text-overflow: unset;
+  padding-right: 8px; /* чтобы скролл не наезжал на текст */
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.expanded::-webkit-scrollbar {
+  width: 6px;
+}
+
+.expanded::-webkit-scrollbar-thumb {
+  background-color: #bbb;
+  border-radius: 6px;
+}
+
+.readMore {
+  display: inline-block;
+  margin-top: 6px;
+
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.readMore:hover {
+  text-decoration: underline;
+}
+
+.price {
+  font-size: 2.5em;
+  font-weight: 500;
+  color: #8b8b8b;
+  text-decoration: line-through;
+}
+.discont_price {
+  font-size: 4em;
+  font-weight: 700;
+}
+.price_wrapper {
+  position: relative;
+  display: flex;
+  align-items: last baseline;
+  gap: 16px;
+}
+
+.price_up {
+  position: absolute;
+  top: 0;
+  left: 300px;
+  background-color: #0d50ff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.25em;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.addToCart {
+  background: #0070f3;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 100%;
+  height: 58px;
+}
+
+.addToCart:hover {
+  background: #000;
+  color: #fff;
+}
+.added {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 8px;
+}
+.quantityControl {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 200px;
+  width: 100%;
+}
+.quantityBtn {
+  background-color: #fff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  color: #8b8b8b;
+  width: 58px;
+  height: 58px;
+  cursor: pointer;
+}
+
+.quantity {
+  font-weight: 600;
+  min-width: 90px;
+  text-align: center;
+  font-size: 1.25em;
+}
+.quantityCart {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 32px;
+}
+.wrapper {
+  display: flex;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.link {
+  text-decoration: none;
+  font-size: 1em;
+  font-weight: 500;
+  color: #8b8b8b;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 8px 16px;
+}
+
+.link:hover {
+  background-color: #f5f5f5;
+}
+
+.active {
+  font-size: 1em;
+  font-weight: 500;
+  color: #000;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 8px 16px;
+}
+
+.divider {
+  width: 20px;
+  height: 2px;
+  background-color: #ddd;
+}

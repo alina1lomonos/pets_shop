@@ -1,44 +1,50 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCategories } from "../../redux/slices/categories/categoriesSlice";
-import { Link } from "react-router-dom";
-import Breadcrumbs from "../../components/Breadcrumbs/Breadcrumbs";
-import styles from "./Categories.module.css";
+import { getCategories } from "../../redux/slices/categoriesSlice";
 
-export default function Categories() {
+import styles from "./Categories.module.css";
+import { Link, useLocation } from "react-router-dom";
+import { CategoryCard } from "../../components/CategoryCard/CategoryCard";
+
+export const Categories = () => {
   const dispatch = useDispatch();
-  const { list, status, error } = useSelector((s) => s.categories);
+  const { categories, status, error } = useSelector(
+    (state) => state.categories
+  );
+
+  const location = useLocation();
+  const path = location.pathname;
 
   useEffect(() => {
-    if (status === "idle") dispatch(fetchCategories());
-  }, [dispatch, status]);
+    dispatch(getCategories());
+  }, [dispatch]);
 
   return (
-    <div className={styles.page}>
-      <div className={styles.container}>
-        <h2>Categories</h2>
-
-        {status === "loading" && <p>Loading categories...</p>}
-        {status === "failed" && <p className={styles.error}>Error: {error}</p>}
-
-        <div className={styles.grid}>
-          {(list || []).map((cat) => (
-            <Link
-              key={cat.id}
-              to={`http://localhost:3333/categories/${cat.id}`}
-              className={styles.card}
-            >
-              <div className={styles.imgWrap}>
-                <img
-                  src={`http://localhost:3333${cat.image}`}
-                  alt={cat.title}
-                />
-                <h3 className={styles.name}>{cat.title}</h3>
-              </div>
-            </Link>
-          ))}
-        </div>
+    <section className="container">
+      <div className={styles.wrapper}>
+        <Link to="/" className={styles.link}>
+          Main page
+        </Link>
+        {path === "/categories" && (
+          <>
+            <span className={styles.divider}></span>
+            <span className={styles.active}>Categories</span>
+          </>
+        )}
       </div>
-    </div>
+      <h1 style={{ marginBottom: 40 }}>Categories</h1>
+      {status === "loading" && <p>Loading categories...</p>}
+
+      {status === "failed" && (
+        <p style={{ color: "red", marginBottom: "1rem" }}>
+          Error: {error || "Failed to load categories"}
+        </p>
+      )}
+      <div className={styles.grid}>
+        {categories.map((cat) => (
+          <CategoryCard key={cat.id} category={cat} />
+        ))}
+      </div>
+    </section>
   );
-}
+};
